@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="DS.Application/DS.Application.csproj" />
+  <Project Path="DS.Domain/DS.Domain.csproj" />
+  <Project Path="DS.Persistence/DS.Persistence.csproj" />
+  <Project Path="DS.WebApi/DS.WebApi.csproj" />
+</Solution>
