@@ -23,8 +23,11 @@ namespace DS.Application.Operations.Catalog.Queries.GetProduct
             var visible = _cards.Visible().Where(p => p.Slug == slug);
 
             // atomik: parallel so'rovlarda ham yo'qolmaydi
-            var updated = await visible.ExecuteUpdateAsync(s => s.SetProperty(p => p.ViewsCount, p => p.ViewsCount + 1), cancellationToken);
-            if (updated == 0) throw new NotFoundException("Lekalo topilmadi");
+            if (request.CountView)
+            {
+                var updated = await visible.ExecuteUpdateAsync(s => s.SetProperty(p => p.ViewsCount, p => p.ViewsCount + 1), cancellationToken);
+                if (updated == 0) throw new NotFoundException("Lekalo topilmadi");
+            }
 
             var p = await visible.AsSplitQuery()
                 .Include(x => x.Translations)

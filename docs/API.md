@@ -106,7 +106,7 @@ Faqat faol lekalolar ko'rinadi (yosh kategoriyasi va kiyim turi ham faol bo'lish
 |---|---|---|
 | GET | `/products` | `?gender=female&ageCategoryId=&season=winter,autumn&type=dress,coat&price=free\|paid&minPrice=&maxPrice=&search=&sort=new\|popular\|cheap\|expensive&page=&size=` → `Paged<ProductCard>` |
 | GET | `/products/home?limit=8` | `{ newest: ProductCard[], popular: ProductCard[], free: ProductCard[] }` |
-| GET | `/products/{slug}` | `ProductDetail` (har ochilishda `viewsCount` +1); topilmasa 404 |
+| GET | `/products/{slug}?view=true` | `ProductDetail` (`viewsCount` +1; `view=false` — oshirmaydi); topilmasa 404 |
 | GET | `/products/{slug}/similar?limit=8` | `ProductCard[]` (shu yosh + shu tur birinchi) |
 
 ```

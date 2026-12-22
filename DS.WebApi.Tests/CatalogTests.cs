@@ -56,6 +56,8 @@ namespace DS.WebApi.Tests
             await Task.WhenAll(Enumerable.Range(0, 5).Select(_ => site.GetAsync($"/api/v1/products/{paidSlug}")));
             detail = await Ok(await site.GetAsync($"/api/v1/products/{paidSlug}"));
             Assert.Equal(7, detail.GetProperty("viewsCount").GetInt32());
+            detail = await Ok(await site.GetAsync($"/api/v1/products/{paidSlug}?view=false"));
+            Assert.Equal(7, detail.GetProperty("viewsCount").GetInt32());
 
             await Status(await site.GetAsync($"/api/v1/products/{hidden.GetProperty("slug").GetString()}"), HttpStatusCode.NotFound);
             await Status(await site.GetAsync("/api/v1/products/yoq-narsa"), HttpStatusCode.NotFound);

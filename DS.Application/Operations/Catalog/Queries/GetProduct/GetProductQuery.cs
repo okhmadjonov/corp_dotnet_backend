@@ -3,6 +3,6 @@ using MediatR;
 
 namespace DS.Application.Operations.Catalog.Queries.GetProduct
 {
-    /// <summary>Lekalo sahifasi. Har ochilishda ko'rishlar soni bittaga oshadi.</summary>
-    public record GetProductQuery(string Slug) : IRequest<ProductDetailVm>;
+    /// <summary>Lekalo sahifasi. CountView = true bo'lsa ko'rishlar soni bittaga oshadi.</summary>
+    public record GetProductQuery(string Slug, bool CountView = true) : IRequest<ProductDetailVm>;
 }

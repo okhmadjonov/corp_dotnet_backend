@@ -27,10 +27,10 @@ namespace DS.WebApi.Controllers
         public async Task<ActionResult<HomeVm>> Home([FromQuery] int limit = 8) =>
             Ok(await Mediator.Send(new GetHomeQuery(limit)));
 
-        /// <summary>Lekalo sahifasi (slug bo'yicha)</summary>
+        /// <summary>Lekalo sahifasi (slug bo'yicha). <c>view=false</c> — ko'rishlar soni oshmaydi (masalan, til almashganda).</summary>
         [HttpGet("{slug}")]
-        public async Task<ActionResult<ProductDetailVm>> Get(string slug) =>
-            Ok(await Mediator.Send(new GetProductQuery(slug)));
+        public async Task<ActionResult<ProductDetailVm>> Get(string slug, [FromQuery] bool view = true) =>
+            Ok(await Mediator.Send(new GetProductQuery(slug, view)));
 
         /// <summary>O'xshash lekalolar</summary>
         [HttpGet("{slug}/similar")]
