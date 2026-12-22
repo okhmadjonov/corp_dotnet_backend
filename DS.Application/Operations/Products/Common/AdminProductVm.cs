@@ -20,6 +20,7 @@ namespace DS.Application.Operations.Products.Common
         public List<ProductImageVm> Images { get; set; } = new();
         public List<ProductFileVm> Files { get; set; } = new();
         public List<string> MissingLanguages { get; set; } = new();
+        public int PurchasesCount { get; set; }
         public DateTime CreatedAt { get; set; }
         public DateTime? UpdatedAt { get; set; }
     }
@@ -37,6 +38,9 @@ namespace DS.Application.Operations.Products.Common
         public bool IsFree => Price == 0;
         public bool IsActive { get; set; }
         public int ViewsCount { get; set; }
+        public Guid GenderId { get; set; }
+        public Guid AgeCategoryId { get; set; }
+        public Guid ClothingTypeId { get; set; }
         public string Gender { get; set; } = string.Empty;
         public string AgeCategory { get; set; } = string.Empty;
         public string ClothingType { get; set; } = string.Empty;

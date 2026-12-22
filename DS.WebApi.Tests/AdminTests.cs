@@ -119,6 +119,7 @@ namespace DS.WebApi.Tests
 
             var purchases = await Ok(await admin.GetAsync($"/api/v1/admin/purchases?userId={userId}"));
             Assert.Equal(3, purchases.GetProperty("total").GetInt32());
+            Assert.Equal(1, (await Ok(await admin.GetAsync($"/api/v1/admin/purchases?userId={userId}&search=sovg"))).GetProperty("total").GetInt32());
             var orderPurchase = purchases.GetProperty("items").EnumerateArray().First(x => x.GetProperty("source").GetString() == "Order");
             Assert.Equal(number, orderPurchase.GetProperty("orderNumber").GetInt64());
             await Status(await admin.DeleteAsync($"/api/v1/admin/purchases/{Id(orderPurchase)}"), HttpStatusCode.Conflict);

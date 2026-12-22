@@ -13,6 +13,7 @@ namespace DS.Application.Operations.Admin.Purchases
         public string ProductName { get; set; } = string.Empty;
         public string Slug { get; set; } = string.Empty;
         public bool ProductDeleted { get; set; }
+        public string? ThumbnailUrl { get; set; }
         public PurchaseSource Source { get; set; }
         public Guid? OrderId { get; set; }
         public long? OrderNumber { get; set; }
@@ -25,6 +26,8 @@ namespace DS.Application.Operations.Admin.Purchases
         public Guid? UserId { get; set; }
         public Guid? ProductId { get; set; }
         public PurchaseSource? Source { get; set; }
+        /// <summary>Xaridor (telefon / ism) yoki lekalo nomi</summary>
+        public string? Search { get; set; }
     }
 
     /// <summary>Qo'lda ruxsat berish → Purchase (AdminGrant). Bor bo'lsa 409.</summary>

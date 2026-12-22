@@ -50,6 +50,7 @@ namespace DS.Application.Operations.Products.Queries.GetAdminProduct
                 Images = p.Images.ToImageVms(_storage),
                 Files = p.Files.ToFileVms(),
                 MissingLanguages = ProductMapping.MissingLanguages(languages, p.Translations),
+                PurchasesCount = await _db.Purchases.CountAsync(x => x.ProductId == p.Id, cancellationToken),
                 CreatedAt = p.CreatedAt,
                 UpdatedAt = p.UpdatedAt,
             };

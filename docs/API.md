@@ -85,8 +85,9 @@ ProductInput = { slug?, name: {4 til, uz majburiy}, description?: {4 til}, price
                  ageCategoryId, clothingTypeId, seasonIds: [≥1], isActive }
 AdminProduct = { id, slug, name, description, price, isFree, sizeRange, isActive, viewsCount,
                  genderId, ageCategoryId, clothingTypeId, seasonIds, images: ProductImage[], files: ProductFile[],
-                 missingLanguages: ["ru", ...], createdAt, updatedAt }
-AdminProductListItem = { id, slug, name, price, isFree, isActive, viewsCount, gender, ageCategory, clothingType,
+                 missingLanguages: ["ru", ...], purchasesCount, createdAt, updatedAt }
+AdminProductListItem = { id, slug, name, price, isFree, isActive, viewsCount, genderId, ageCategoryId, clothingTypeId,
+                 gender, ageCategory, clothingType,
                  thumbnailUrl, imagesCount, filesCount, purchasesCount, missingLanguages, createdAt }
 ProductImage = { id, url, thumbnailUrl, isMain, sortOrder }      // url: "/static/products/.../x.webp"
 ProductFile  = { id, originalName, fileType: "Pdf"|"Image", contentType, sizeBytes, sortOrder, createdAt }
@@ -156,7 +157,7 @@ Profil: `GET/PUT /auth/me`, `POST /auth/change-password` (Auth bo'limida).
 | GET | `/admin/orders/{id}` | Admin | `AdminOrder` |
 | POST | `/admin/orders/{id}/mark-paid` | Admin | faqat `Pending` → `Paid`; har qator uchun `Purchase (Order)`; aks holda 409 |
 | POST | `/admin/orders/{id}/cancel` | Admin | faqat `Pending` → `Cancelled` |
-| GET | `/admin/purchases` | Admin | `?userId=&productId=&source=Free\|Order\|AdminGrant&page=&size=` → `Paged<AdminPurchase>` |
+| GET | `/admin/purchases` | Admin | `?userId=&productId=&source=Free\|Order\|AdminGrant&search=&page=&size=` → `Paged<AdminPurchase>` |
 | POST | `/admin/purchases` | Admin | `{ userId, productId }` → 201 `AdminPurchase` (`AdminGrant`); bor bo'lsa 409 |
 | DELETE | `/admin/purchases/{id}` | Admin | 204; faqat `AdminGrant` (boshqasi 409) |
 | GET | `/admin/users` | Admin | `?search=&role=SuperAdmin\|Operator\|Customer&isActive=&page=&size=` → `Paged<AdminUser>` |
@@ -168,7 +169,7 @@ Profil: `GET/PUT /auth/me`, `POST /auth/change-password` (Auth bo'limida).
 
 ```
 AdminOrder = Order + { user: { id, phoneNumber, fullName }, confirmedBy: { id, phoneNumber, fullName } | null }
-AdminPurchase = { id, user, productId, productName, slug, productDeleted, source, orderId, orderNumber, grantedBy, createdAt }
+AdminPurchase = { id, user, productId, productName, slug, productDeleted, thumbnailUrl, source, orderId, orderNumber, grantedBy, createdAt }
 AdminUser = { id, phoneNumber, fullName, role, isActive, preferredLanguage, ordersCount, purchasesCount, lastLoginAt, createdAt }
 Dashboard = { products: { total, active, free, withoutFiles }, users: { customers, newLast30Days, blocked },
               orders: { pending, paidLast30Days, revenueLast30Days, revenueTotal },

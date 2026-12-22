@@ -18,12 +18,14 @@ namespace DS.Application.Operations.Admin.Purchases
         private readonly IDSDbContext _db;
         private readonly ICurrentUserService _user;
         private readonly ICurrentLanguage _lang;
+        private readonly IFileStorage _storage;
 
-        public AdminPurchaseHandlers(IDSDbContext db, ICurrentUserService user, ICurrentLanguage lang)
+        public AdminPurchaseHandlers(IDSDbContext db, ICurrentUserService user, ICurrentLanguage lang, IFileStorage storage)
         {
             _db = db;
             _user = user;
             _lang = lang;
+            _storage = storage;
         }
 
         public async Task<PagedResult<AdminPurchaseVm>> Handle(GetAdminPurchasesQuery request, CancellationToken cancellationToken)
@@ -32,6 +34,15 @@ namespace DS.Application.Operations.Admin.Purchases
             if (request.UserId is { } userId) query = query.Where(p => p.UserId == userId);
             if (request.ProductId is { } productId) query = query.Where(p => p.ProductId == productId);
             if (request.Source is { } source) query = query.Where(p => p.Source == source);
+            if (!string.IsNullOrWhiteSpace(request.Search))
+            {
+                var term = request.Search.Trim().TrimStart('+').ToLower();
+                var users = _db.Users.IgnoreQueryFilters();
+                var names = _db.ProductTranslates;
+                query = query.Where(p =>
+                    users.Any(u => u.Id == p.UserId && (u.PhoneNumber!.Contains(term) || u.FullName.ToLower().Contains(term)))
+                    || names.Any(t => t.ProductId == p.ProductId && t.Name.ToLower().Contains(term)));
+            }
 
             var total = await query.CountAsync(cancellationToken);
             var page = await query.OrderByDescending(p => p.CreatedAt).Skip(request.Skip).Take(request.SafeSize).ToListAsync(cancellationToken);
@@ -80,7 +91,12 @@ namespace DS.Application.Operations.Admin.Purchases
             var productIds = purchases.Select(p => p.ProductId).Distinct().ToList();
             var products = await _db.Products.IgnoreQueryFilters().AsNoTracking()
                 .Where(p => productIds.Contains(p.Id))
-                .Select(p => new { p.Id, p.Slug, p.IsDeleted, Translations = p.Translations.ToList() })
+                .Select(p => new
+                {
+                    p.Id, p.Slug, p.IsDeleted,
+                    Translations = p.Translations.ToList(),
+                    Thumb = p.Images.OrderByDescending(i => i.IsMain).ThenBy(i => i.SortOrder).Select(i => i.ThumbnailPath ?? i.Path).FirstOrDefault(),
+                })
                 .ToDictionaryAsync(p => p.Id, ct);
             var orderIds = purchases.Where(p => p.OrderId != null).Select(p => p.OrderId!.Value).Distinct().ToList();
             var orders = await _db.Orders.Where(o => orderIds.Contains(o.Id)).ToDictionaryAsync(o => o.Id, o => o.Number, ct);
@@ -97,6 +113,7 @@ namespace DS.Application.Operations.Admin.Purchases
                     ProductName = product == null ? string.Empty : languages.Pick(product.Translations, _lang.Code),
                     Slug = product?.Slug ?? string.Empty,
                     ProductDeleted = product?.IsDeleted ?? true,
+                    ThumbnailUrl = _storage.PublicUrl(product?.Thumb),
                     Source = p.Source,
                     OrderId = p.OrderId,
                     OrderNumber = p.OrderId is { } o ? orders.GetValueOrDefault(o) : null,
