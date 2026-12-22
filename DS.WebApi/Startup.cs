@@ -1,3 +1,4 @@
+using DS.WebApi.Services.Files;
 using Asp.Versioning;
 using Asp.Versioning.ApiExplorer;
 using DS.Application;
@@ -143,6 +144,9 @@ namespace DS.WebApi
             services.AddSingleton<ICurrentUserService, CurrentUserService>();
             services.AddSingleton<ICurrentLanguage, CurrentLanguage>();
             services.AddSingleton<RefreshCookie>();
+            services.AddSingleton<StorageOptions>();
+            services.AddSingleton<IFileStorage, LocalFileStorage>();
+            services.AddSingleton<IImageProcessor, SkiaImageProcessor>();
         }
 
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env, IApiVersionDescriptionProvider provider)
@@ -164,8 +168,7 @@ namespace DS.WebApi
             }
 
             // ochiq fayllar (mahsulot rasmlari). Lekalo fayllari bu yerda EMAS — private papkada.
-            var staticFilesPath = Path.Combine(env.ContentRootPath, "static");
-            Directory.CreateDirectory(staticFilesPath);
+            var staticFilesPath = app.ApplicationServices.GetRequiredService<StorageOptions>().PublicPath;
             app.UseStaticFiles(new StaticFileOptions
             {
                 FileProvider = new PhysicalFileProvider(staticFilesPath),

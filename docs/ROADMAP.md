@@ -70,15 +70,15 @@ Ishlash tartibi: Claude buyruq yoki kodni tushuntiradi, siz bajarasiz, Claude te
 
 | # | Qadam | Holat |
 |---|---|---|
-| 4.1 | `IFileStorage`: public (rasmlar) va private (lekalo fayllari) papkalar | ⬜ |
-| 4.2 | Rasm yuklash: format, hajm, WEBP thumbnail | ⬜ |
-| 4.3 | Product Create (4 til, fasllar, yosh, tur, narx, o'lchamlar) | ⬜ |
-| 4.4 | Product Update | ⬜ |
-| 4.5 | Product Delete (soft delete, bolalari bilan) | ⬜ |
-| 4.6 | Admin ro'yxat va detail (filtr, qidiruv, sahifalash) | ⬜ |
-| 4.7 | ProductImage: qo'shish, o'chirish, asosiy rasm, tartib | ⬜ |
-| 4.8 | ProductFile: yuklash, o'chirish, admin ko'rishi (private) | ⬜ |
-| 4.9 | Commit + push | ⬜ |
+| 4.1 | `IFileStorage`: public (rasmlar) va private (lekalo fayllari) papkalar | ✅ |
+| 4.2 | Rasm yuklash: format, hajm, WEBP thumbnail | ✅ |
+| 4.3 | Product Create (4 til, fasllar, yosh, tur, narx, o'lchamlar) | ✅ |
+| 4.4 | Product Update | ✅ |
+| 4.5 | Product Delete (soft delete, bolalari bilan) | ✅ |
+| 4.6 | Admin ro'yxat va detail (filtr, qidiruv, sahifalash) | ✅ |
+| 4.7 | ProductImage: qo'shish, o'chirish, asosiy rasm, tartib | ✅ |
+| 4.8 | ProductFile: yuklash, o'chirish, admin ko'rishi (private) | ✅ |
+| 4.9 | Commit + push | ✅ |
 
 ## Bosqich 5 — Ochiq katalog
 

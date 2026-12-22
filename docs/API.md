@@ -62,3 +62,36 @@ Front oqimi: sahifa ochilganda `POST /auth/refresh` → token xotirada; 401 kels
 `AdminClothingType = { id, slug, name: {4 til}, sortOrder, isActive, productsCount, createdAt }`.
 `name` da `uz` majburiy; bo'sh yuborilgan til tarjimasi o'chiriladi (javobda `""`, saytda o'zbekchasi ko'rinadi).
 Bo'sh bazada seed standart yosh kategoriyalari (12 ta) va kiyim turlarini (12 ta) qo'shadi.
+
+## Admin: lekalolar — `/admin/products` (SuperAdmin, Operator)
+
+| Metod | Yo'l | Tavsif |
+|---|---|---|
+| GET | `/admin/products` | `?search=&genderId=&ageCategoryId=&clothingTypeId=&seasonId=&isActive=&price=free\|paid&missingLanguage=ru&sort=new\|old\|popular\|cheap\|expensive\|name&page=&size=` → `Paged<AdminProductListItem>` |
+| GET | `/admin/products/{id}` | `AdminProduct` |
+| POST | `/admin/products` | `ProductInput` → 201 `AdminProduct` |
+| PUT | `/admin/products/{id}` | `ProductInput` → `AdminProduct` |
+| DELETE | `/admin/products/{id}` | 204 (soft delete; savatcha va sevimlilardan chiqadi; sotib olganlar yuklab olishda davom etadi) |
+| POST | `/admin/products/{id}/images` | multipart, maydon `files` (bir nechta). JPG/PNG/WEBP, har biri ≤ 10 MB, jami ≤ 4 ta → `ProductImage[]` |
+| PUT | `/admin/products/{id}/images/{imageId}/main` | asosiy rasm → `ProductImage[]` |
+| PUT | `/admin/products/{id}/images/order` | `{ imageIds: [...] }` (hammasi) → `ProductImage[]` |
+| DELETE | `/admin/products/{id}/images/{imageId}` | → `ProductImage[]` (asosiysi o'chsa keyingisi asosiy) |
+| POST | `/admin/products/{id}/files` | multipart `files`. PDF/JPG/PNG/WEBP (tur ichki baytlardan aniqlanadi), har biri ≤ 50 MB, ≤ 20 ta → `ProductFile[]` |
+| GET | `/admin/products/{id}/files/{fileId}` | faylni yuklab olish |
+| DELETE | `/admin/products/{id}/files/{fileId}` | → `ProductFile[]` |
+
+```
+ProductInput = { slug?, name: {4 til, uz majburiy}, description?: {4 til}, price (0 = tekin), sizeRange?,
+                 ageCategoryId, clothingTypeId, seasonIds: [≥1], isActive }
+AdminProduct = { id, slug, name, description, price, isFree, sizeRange, isActive, viewsCount,
+                 genderId, ageCategoryId, clothingTypeId, seasonIds, images: ProductImage[], files: ProductFile[],
+                 missingLanguages: ["ru", ...], createdAt, updatedAt }
+AdminProductListItem = { id, slug, name, price, isFree, isActive, viewsCount, gender, ageCategory, clothingType,
+                 thumbnailUrl, imagesCount, filesCount, purchasesCount, missingLanguages, createdAt }
+ProductImage = { id, url, thumbnailUrl, isMain, sortOrder }      // url: "/static/products/.../x.webp"
+ProductFile  = { id, originalName, fileType: "Pdf"|"Image", contentType, sizeBytes, sortOrder, createdAt }
+```
+
+- Slug bo'sh bo'lsa `en` (yo'q bo'lsa `uz`) nomdan yasaladi, band bo'lsa `-2`, `-3` qo'shiladi; qo'lda berilgan slug band bo'lsa 409.
+- Rasmlar WEBP ga o'giriladi: katta (≤ 1600 px) va thumbnail (≤ 400 px). URL'lar backend manziliga nisbiy: `http://localhost:8001/static/...`.
+- Lekalo fayllari ochiq papkada emas (`Storage:PrivatePath`) — faqat API orqali beriladi.

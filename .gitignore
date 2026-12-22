@@ -368,4 +368,4 @@ appsettings.json
 appsettings.Development.json
 static/
 .DS_Store
-.config/
+.config/private_files/
