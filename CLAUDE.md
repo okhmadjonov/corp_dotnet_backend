@@ -1,0 +1,48 @@
+# D&S backend (.NET 10, Clean Architecture)
+
+Lekalo (kiyim tikish andozasi) sotadigan sayt uchun backend.
+Eski `corp_drf_backend` (Django) dan g'oya olinadi, lekin mantiq yangi (pastda).
+Ish rejasi va qayerda ekanimiz: [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Ishlash tartibi
+- Foydalanuvchi kodni o'zi yozadi va buyruqlarni o'zi bajaradi. Claude qadamma-qadam yo'naltiradi,
+  tushuntiradi va tekshiradi (senior darajada). Foydalanuvchi "X.Y dayman" deydi.
+- Javoblar o'zbek tilida, qisqa, qadamma-qadam. Foydalanuvchi: Windows, Git Bash, VS Code.
+
+## Biznes mantiq
+- Mahsulot = lekalo: tayyor kiyimning 1–2 ta ochiq rasmi + to'liq lekalo (PDF yoki rasm fayllari, yopiq).
+- Filtrlar: Jins (Erkak, Ayol, Bolalar) → har jinsning o'z yosh kategoriyalari; 4 fasl (ko'pga-ko'p);
+  kiyim turi (ko'ylak, shim...).
+- Tekin lekalolar bor (Price = 0).
+- Tillar: uz (lotin), uz-Cyrl, ru, en. `Language` + `...Translate` jadvallari, til `Accept-Language` dan olinadi.
+- Ro'yxatdan o'tish telefon raqam bilan (SMS tasdiqlash keyinroq).
+- Savatcha → checkout (login shart) → `Order`. Payme/Click keyinroq; ungacha admin `Pending`
+  buyurtmani `Paid` qiladi.
+- Yuklab olish ruxsati faqat `Purchase` jadvali orqali (Source: Free | Order | AdminGrant).
+- Fasllar va jinslar seed bilan yoziladi (admin o'zgartirmaydi); yosh kategoriyalari va kiyim turlarini admin boshqaradi.
+- Sevimlilar va profil bor.
+
+## Texnik qarorlar
+- .NET 10 (LTS). Faqat bepul kutubxonalar: MediatR **12.x**, AutoMapper **14.x** (yangilari pullik),
+  FluentValidation, EF Core + Npgsql (PostgreSQL), Serilog, Asp.Versioning, Swashbuckle.
+- ASP.NET Identity (`User : IdentityUser<Guid>`, `Role : IdentityRole<Guid>`) + JWT access token (15 daqiqa,
+  javobda, front xotirada saqlaydi) + refresh token faqat httpOnly cookie'da (bazada hash, rotation, `X-App`: admin/site).
+- Rollar: SuperAdmin, Operator, Customer.
+- Id'lar Guid. Route: `api/{version:apiVersion}/[controller]`. Frontlar yangi API'ga moslashtiriladi.
+- Soft delete hamma joyda (global query filter), unique faqat tirik qatorlar orasida (partial index).
+- Lekalo fayllari `static` papkada turmaydi (private), faqat endpoint orqali, `Purchase` tekshiruvi bilan beriladi.
+
+## Kod uslubi (foydalanuvchi namunasi)
+- `DS.Domain/Models` — modellar `DefaultTable` / `EmptyTable` dan meros oladi.
+- `DS.Application/Operations/<Feature>/Commands|Queries/<Amal>/` papkasida 5 fayl:
+  `XCommand|XQuery`, `XDto` (`IMapWith<XCommand>`), `XHandler`, `XValidator`, `XVm`.
+- Handler'lar `IDSDbContext` ni ishlatadi; xatolar `Common/Exceptions` (NotFound, Conflict, Credential, FileContent).
+- `DS.WebApi/Controllers` `BaseController` dan meros oladi (`Mediator`, `UserId`).
+- `Startup.cs` + `Program.cs` (`seed` argumenti), `CustomExceptionHandlerMiddleware`.
+- Eski namuna kodning backup'i repoda yo'q (birinchi kompyuterda: `ds/_backup/`).
+
+## Bog'liq repolar (github.com/okhmadjonov)
+- `corp_front` (sayt, Vite + React + TS): alifshop.uz kabi tuzilish (faqat ilhom, brendi ko'chirilmaydi),
+  asosiy rang burgundy, logo "D&S".
+- `corp_admin` (admin panel, xuddi shu stack).
+- `corp_drf_backend` (eski Django backend, manba sifatida).
