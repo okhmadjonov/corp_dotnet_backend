@@ -86,7 +86,7 @@ ProductInput = { slug?, name: {4 til, uz majburiy}, description?: {4 til}, price
 AdminProduct = { id, slug, name, description, price, isFree, sizeRange, isActive, viewsCount,
                  genderId, ageCategoryId, clothingTypeId, seasonIds, images: ProductImage[], files: ProductFile[],
                  missingLanguages: ["ru", ...], purchasesCount, createdAt, updatedAt }
-AdminProductListItem = { id, slug, name, price, isFree, isActive, viewsCount, genderId, ageCategoryId, clothingTypeId,
+AdminProductListItem = { id, slug, name, price, isFree, sizeRange, isActive, viewsCount, genderId, ageCategoryId, clothingTypeId,
                  gender, ageCategory, clothingType,
                  thumbnailUrl, imagesCount, filesCount, purchasesCount, missingLanguages, createdAt }
 ProductImage = { id, url, thumbnailUrl, isMain, sortOrder }      // url: "/static/products/.../x.webp"

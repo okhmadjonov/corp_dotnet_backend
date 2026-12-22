@@ -63,7 +63,7 @@ namespace DS.Application.Operations.Products.Queries.GetAdminProducts
             var page = await query.Skip(request.Skip).Take(request.SafeSize)
                 .Select(p => new
                 {
-                    p.Id, p.Slug, p.Price, p.IsActive, p.ViewsCount, p.AgeCategoryId, p.ClothingTypeId, p.CreatedAt,
+                    p.Id, p.Slug, p.Price, p.SizeRange, p.IsActive, p.ViewsCount, p.AgeCategoryId, p.ClothingTypeId, p.CreatedAt,
                     Translations = p.Translations.ToList(),
                     Images = p.Images.ToList(),
                     FilesCount = p.Files.Count,
@@ -80,6 +80,7 @@ namespace DS.Application.Operations.Products.Queries.GetAdminProducts
                     Slug = p.Slug,
                     Name = languages.Pick(p.Translations, _lang.Code),
                     Price = p.Price,
+                    SizeRange = p.SizeRange,
                     IsActive = p.IsActive,
                     ViewsCount = p.ViewsCount,
                     GenderId = age?.GenderId ?? Guid.Empty,

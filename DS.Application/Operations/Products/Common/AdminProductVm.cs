@@ -36,6 +36,7 @@ namespace DS.Application.Operations.Products.Common
         public string Name { get; set; } = string.Empty;
         public decimal Price { get; set; }
         public bool IsFree => Price == 0;
+        public string? SizeRange { get; set; }
         public bool IsActive { get; set; }
         public int ViewsCount { get; set; }
         public Guid GenderId { get; set; }
