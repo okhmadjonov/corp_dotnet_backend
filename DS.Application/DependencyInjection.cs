@@ -1,4 +1,6 @@
 using DS.Application.Common.Behaviors;
+using DS.Application.Common.Utilities;
+using DS.Application.Operations.Auth.Common;
 using FluentValidation;
 using MediatR;
 using Microsoft.Extensions.DependencyInjection;
@@ -16,6 +18,9 @@ namespace DS.Application
             services.AddValidatorsFromAssembly(assembly);
             services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
             services.AddTransient(typeof(IPipelineBehavior<,>), typeof(LoggingBehavior<,>));
+
+            services.AddSingleton<TokenManager>();
+            services.AddScoped<AuthSessionService>();
 
             return services;
         }

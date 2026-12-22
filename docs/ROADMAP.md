@@ -37,22 +37,22 @@ Ishlash tartibi: Claude buyruq yoki kodni tushuntiradi, siz bajarasiz, Claude te
 | 1.9 | `SaveChangesAsync` ichida audit (Created/Updated/Deleted At va By avtomatik) | ✅ |
 | 1.10 | Birinchi migratsiya + `database update` | ✅ |
 | 1.11 | Seed: tillar, jinslar, fasllar, rollar, super admin | ✅ |
-| 1.12 | Commit + push | ⬜ |
+| 1.12 | Commit + push | ✅ |
 
 ## Bosqich 2 — Auth (Identity + JWT + refresh cookie)
 
 | # | Qadam | Holat |
 |---|---|---|
-| 2.1 | `JwtSettings`, `TokenManager` (access 15 daqiqa) | ⬜ |
-| 2.2 | Startup: Identity, JwtBearer, CORS (aniq origin'lar + AllowCredentials) | ⬜ |
-| 2.3 | Register (telefon raqam + parol) | ⬜ |
-| 2.4 | Login: access token javobda, refresh token httpOnly cookie'da (`X-App`: admin/site) | ⬜ |
-| 2.5 | Refresh: rotation, hash, qayta ishlatilsa barcha sessiyalarni yopish | ⬜ |
-| 2.6 | Logout | ⬜ |
-| 2.7 | Me (joriy foydalanuvchi) | ⬜ |
-| 2.8 | Rollar bo'yicha ruxsat: policy `Admin` (SuperAdmin, Operator), `SuperAdmin` | ⬜ |
-| 2.9 | Xato formatini yakunlash (validatsiya, 401/403/404/409) | ⬜ |
-| 2.10 | Commit + push | ⬜ |
+| 2.1 | `JwtSettings`, `TokenManager` (access 15 daqiqa) | ✅ |
+| 2.2 | Startup: Identity, JwtBearer, CORS (aniq origin'lar + AllowCredentials) | ✅ |
+| 2.3 | Register (telefon raqam + parol) | ✅ |
+| 2.4 | Login: access token javobda, refresh token httpOnly cookie'da (`X-App`: admin/site) | ✅ |
+| 2.5 | Refresh: rotation, hash, qayta ishlatilsa barcha sessiyalarni yopish | ✅ |
+| 2.6 | Logout | ✅ |
+| 2.7 | Me (joriy foydalanuvchi) | ✅ |
+| 2.8 | Rollar bo'yicha ruxsat: policy `Admin` (SuperAdmin, Operator), `SuperAdmin` | ✅ |
+| 2.9 | Xato formatini yakunlash (validatsiya, 401/403/404/409) | ✅ |
+| 2.10 | Commit + push | ✅ |
 
 ## Bosqich 3 — Lookup jadvallar
 

@@ -5,9 +5,10 @@ Eski `corp_drf_backend` (Django) dan g'oya olinadi, lekin mantiq yangi (pastda).
 Ish rejasi va qayerda ekanimiz: [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Ishlash tartibi
-- Foydalanuvchi kodni o'zi yozadi va buyruqlarni o'zi bajaradi. Claude qadamma-qadam yo'naltiradi,
-  tushuntiradi va tekshiradi (senior darajada). Foydalanuvchi "X.Y dayman" deydi.
+- 0–1 bosqichlarni foydalanuvchi o'zi yozgan (Claude yo'naltirgan). 2026-12-22 dan foydalanuvchi so'rovi bilan
+  2–8 bosqichlarni Claude o'zi yozadi; to'lov (11-bosqich: Payme/Click, `Payment`) ga tegilmaydi.
 - Javoblar o'zbek tilida, qisqa, qadamma-qadam. Foydalanuvchi: Windows, Git Bash, VS Code.
+- `appsettings.json` / `appsettings.Development.json` ichini o'qimaslik va chop etmaslik (sirlar).
 
 ## Biznes mantiq
 - Mahsulot = lekalo: tayyor kiyimning 1–2 ta ochiq rasmi + to'liq lekalo (PDF yoki rasm fayllari, yopiq).
@@ -31,7 +32,8 @@ Ish rejasi va qayerda ekanimiz: [docs/ROADMAP.md](docs/ROADMAP.md).
 - ASP.NET Identity (`User : IdentityUser<Guid>`, `Role : IdentityRole<Guid>`) + JWT access token (15 daqiqa,
   javobda, front xotirada saqlaydi) + refresh token faqat httpOnly cookie'da (bazada hash, rotation, `X-App`: admin/site).
 - Rollar: SuperAdmin, Operator, Customer.
-- Id'lar Guid. Route: `api/{version:apiVersion}/[controller]`. Frontlar yangi API'ga moslashtiriladi.
+- Id'lar Guid. Route: `api/v{version:apiVersion}/[controller]` → `/api/v1/...` (kichik harf). Admin endpoint'lar: `/api/v1/admin/...`.
+  Frontlar yangi API'ga moslashtiriladi. Endpoint ro'yxati: [docs/API.md](docs/API.md).
 - Soft delete: `ISoftDeletable` jadvallarga global filtr (`ApplySoftDeleteFilter`); o'chirish = `entity.IsDeleted = true`
   (Remove() emas). Unique faqat tirik qatorlar orasida: `HasFilter("is_deleted = false")`.
 - Audit avtomatik (`DSDbContext.ApplyAudit`): CreatedAt/UpdatedAt/DeletedAt va DefaultTable'da *ById. Handler'da qo'lda yozilmaydi.

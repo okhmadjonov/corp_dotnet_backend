@@ -3,4 +3,5 @@
   <Project Path="DS.Domain/DS.Domain.csproj" />
   <Project Path="DS.Persistence/DS.Persistence.csproj" />
   <Project Path="DS.WebApi/DS.WebApi.csproj" />
+  <Project Path="DS.WebApi.Tests/DS.WebApi.Tests.csproj" />
 </Solution>
