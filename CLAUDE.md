@@ -32,7 +32,13 @@ Ish rejasi va qayerda ekanimiz: [docs/ROADMAP.md](docs/ROADMAP.md).
   javobda, front xotirada saqlaydi) + refresh token faqat httpOnly cookie'da (bazada hash, rotation, `X-App`: admin/site).
 - Rollar: SuperAdmin, Operator, Customer.
 - Id'lar Guid. Route: `api/{version:apiVersion}/[controller]`. Frontlar yangi API'ga moslashtiriladi.
-- Soft delete hamma joyda (global query filter), unique faqat tirik qatorlar orasida (partial index).
+- Soft delete: `ISoftDeletable` jadvallarga global filtr (`ApplySoftDeleteFilter`); o'chirish = `entity.IsDeleted = true`
+  (Remove() emas). Unique faqat tirik qatorlar orasida: `HasFilter("is_deleted = false")`.
+- Audit avtomatik (`DSDbContext.ApplyAudit`): CreatedAt/UpdatedAt/DeletedAt va DefaultTable'da *ById. Handler'da qo'lda yozilmaydi.
+- DB nomlari snake_case (`EFCore.NamingConventions`), konfiguratsiya `DS.Persistence/Configurations/` (Fluent API, Domain'da atribut yo'q).
+- Identity: `AddIdentityCore` (cookie yo'q), UserName = telefon (998XXXXXXXXX), parol >= 8 + raqam, lockout 5 urinish / 15 daq.
+- Seed: `dotnet run --project DS.WebApi/DS.WebApi.csproj seed` (migratsiyani ham qo'llaydi, qayta ishga tushirish xavfsiz).
+- Migratsiya: `dotnet ef migrations add <Nom> --project DS.Persistence/DS.Persistence.csproj --startup-project DS.WebApi/DS.WebApi.csproj`
 - Lekalo fayllari `static` papkada turmaydi (private), faqat endpoint orqali, `Purchase` tekshiruvi bilan beriladi.
 
 ## Kod uslubi (foydalanuvchi namunasi)

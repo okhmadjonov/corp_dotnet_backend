@@ -8,7 +8,7 @@ using DS.WebApi.Services;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Options;
 using Swashbuckle.AspNetCore.SwaggerGen;
-
+using DS.Domain.Models;
 namespace DS.WebApi
 {
     public class Startup
@@ -23,6 +23,19 @@ namespace DS.WebApi
 
             services.AddApplication();
             services.AddPersistence(Configuration);
+            services.AddIdentityCore<User>(options =>
+            {
+                options.Password.RequiredLength = 8;
+                options.Password.RequireDigit = true;
+                options.Password.RequireLowercase = false;
+                options.Password.RequireUppercase = false;
+                options.Password.RequireNonAlphanumeric = false;
+                options.User.RequireUniqueEmail = false;
+                options.Lockout.MaxFailedAccessAttempts = 5;
+                options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+            })
+                .AddRoles<Role>()
+                .AddEntityFrameworkStores<DSDbContext>();
 
             services.AddControllers();
 

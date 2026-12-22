@@ -20,23 +20,23 @@ Ishlash tartibi: Claude buyruq yoki kodni tushuntiradi, siz bajarasiz, Claude te
 | 0.6 | WebApi paketlari (Serilog.AspNetCore, Asp.Versioning, Swashbuckle, JwtBearer, EF Design) | ✅ |
 | 0.7 | `appsettings.json` ni repodan chiqarish (`git rm --cached`), `appsettings.Example.json` yaratish | ✅ |
 | 0.8 | PostgreSQL'da baza yaratish, connection string, `dotnet build` xatosiz | ✅ |
-| 0.9 | Commit + push | ⬜ |
+| 0.9 | Commit + push | ✅ |
 
 ## Bosqich 1 — Domain va baza
 
 | # | Qadam | Holat |
 |---|---|---|
-| 1.1 | `DefaultTable` / `EmptyTable` ni tuzatish (DatabaseGenerated atributlarini olib tashlash, `DeletedAt`, `DeletedBy`) | ⬜ |
-| 1.2 | `User : IdentityUser<Guid>`, `Role : IdentityRole<Guid>` | ⬜ |
-| 1.3 | `Language` | ⬜ |
-| 1.4 | `Gender`, `Season`, `AgeCategory`, `ClothingType` + `...Translate` | ⬜ |
-| 1.5 | `Product`, `ProductTranslate`, `ProductSeason`, `ProductImage`, `ProductFile` | ⬜ |
-| 1.6 | `RefreshToken` | ⬜ |
-| 1.7 | `Favorite`, `CartItem`, `Order`, `OrderItem`, `Purchase` | ⬜ |
-| 1.8 | `DSDbContext : IdentityDbContext<User, Role, Guid>`, DbSet'lar, `IEntityTypeConfiguration` (soft delete filtri, partial unique, decimal) | ⬜ |
-| 1.9 | `SaveChangesAsync` ichida audit (Created/Updated/Deleted At va By avtomatik) | ⬜ |
-| 1.10 | Birinchi migratsiya + `database update` | ⬜ |
-| 1.11 | Seed: tillar, jinslar, fasllar, rollar, super admin | ⬜ |
+| 1.1 | `DefaultTable` / `EmptyTable` ni tuzatish (DatabaseGenerated atributlarini olib tashlash, `DeletedAt`, `DeletedBy`) | ✅ |
+| 1.2 | `User : IdentityUser<Guid>`, `Role : IdentityRole<Guid>` | ✅ |
+| 1.3 | `Language` | ✅ |
+| 1.4 | `Gender`, `Season`, `AgeCategory`, `ClothingType` + `...Translate` | ✅ |
+| 1.5 | `Product`, `ProductTranslate`, `ProductSeason`, `ProductImage`, `ProductFile` | ✅ |
+| 1.6 | `RefreshToken` | ✅ |
+| 1.7 | `Favorite`, `CartItem`, `Order`, `OrderItem`, `Purchase` | ✅ |
+| 1.8 | `DSDbContext : IdentityDbContext<User, Role, Guid>`, DbSet'lar, `IEntityTypeConfiguration` (soft delete filtri, partial unique, decimal) | ✅ |
+| 1.9 | `SaveChangesAsync` ichida audit (Created/Updated/Deleted At va By avtomatik) | ✅ |
+| 1.10 | Birinchi migratsiya + `database update` | ✅ |
+| 1.11 | Seed: tillar, jinslar, fasllar, rollar, super admin | ✅ |
 | 1.12 | Commit + push | ⬜ |
 
 ## Bosqich 2 — Auth (Identity + JWT + refresh cookie)

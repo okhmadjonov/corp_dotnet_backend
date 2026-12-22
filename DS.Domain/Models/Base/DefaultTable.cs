@@ -1,22 +1,19 @@
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-
 namespace DS.Domain.Models.Base
 {
-    
-    public class DefaultTable
+    public abstract class DefaultTable : EmptyTable, IAuditable, ISoftDeletable
     {
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        [Key]
-        public Guid Id { get; set; }
-
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public DateTime? CreatedAt { get; set; }
-        
-        [DatabaseGenerated(DatabaseGeneratedOption.Computed)]
+        public DateTime CreatedAt { get; set; }
         public DateTime? UpdatedAt { get; set; }
+        public bool IsDeleted { get; set; }
+        public DateTime? DeletedAt { get; set; }
+
+        public Guid? CreatedById { get; set; }
         public User? CreatedBy { get; set; }
+
+        public Guid? UpdatedById { get; set; }
         public User? UpdatedBy { get; set; }
-        public Boolean IsDeleted { get; set; }
+
+        public Guid? DeletedById { get; set; }
+        public User? DeletedBy { get; set; }
     }
 }
