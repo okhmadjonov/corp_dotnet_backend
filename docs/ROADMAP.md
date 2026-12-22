@@ -12,14 +12,14 @@ Ishlash tartibi: Claude buyruq yoki kodni tushuntiradi, siz bajarasiz, Claude te
 | # | Qadam | Holat |
 |---|---|---|
 | 0.0 | Namuna koddagi musorni tozalash (BB o'yin kodi), namespace `DS.*` | ✅ |
-| 0.1 | 4 ta `.csproj` → `net10.0` | ⬜ |
-| 0.2 | ProjectReference: Application→Domain, Persistence→Application, WebApi→Application+Persistence | ⬜ |
-| 0.3 | Domain paketlari (Identity.Stores) | ⬜ |
-| 0.4 | Application paketlari (MediatR 12.x, AutoMapper 14.x, FluentValidation, EF Core, Serilog, JWT) | ⬜ |
-| 0.5 | Persistence paketlari (Npgsql EF Core, Identity.EntityFrameworkCore, EF Design) | ⬜ |
-| 0.6 | WebApi paketlari (Serilog.AspNetCore, Asp.Versioning, Swashbuckle, JwtBearer, EF Design) | ⬜ |
-| 0.7 | `appsettings.json` ni repodan chiqarish (`git rm --cached`), `appsettings.Example.json` yaratish | ⬜ |
-| 0.8 | PostgreSQL'da baza yaratish, connection string, `dotnet build` xatosiz | ⬜ |
+| 0.1 | 4 ta `.csproj` → `net10.0` | ✅ |
+| 0.2 | ProjectReference: Application→Domain, Persistence→Application, WebApi→Application+Persistence | ✅ |
+| 0.3 | Domain paketlari (Identity.Stores) | ✅ |
+| 0.4 | Application paketlari (MediatR 12.5, FluentValidation, EF Core, Serilog, JWT; AutoMapper olib tashlandi) | ✅ |
+| 0.5 | Persistence paketlari (Npgsql EF Core, Identity.EntityFrameworkCore, EF Design) | ✅ |
+| 0.6 | WebApi paketlari (Serilog.AspNetCore, Asp.Versioning, Swashbuckle, JwtBearer, EF Design) | ✅ |
+| 0.7 | `appsettings.json` ni repodan chiqarish (`git rm --cached`), `appsettings.Example.json` yaratish | ✅ |
+| 0.8 | PostgreSQL'da baza yaratish, connection string, `dotnet build` xatosiz | ✅ |
 | 0.9 | Commit + push | ⬜ |
 
 ## Bosqich 1 — Domain va baza

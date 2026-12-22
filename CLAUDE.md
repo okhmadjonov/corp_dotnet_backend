@@ -23,8 +23,11 @@ Ish rejasi va qayerda ekanimiz: [docs/ROADMAP.md](docs/ROADMAP.md).
 - Sevimlilar va profil bor.
 
 ## Texnik qarorlar
-- .NET 10 (LTS). Faqat bepul kutubxonalar: MediatR **12.x**, AutoMapper **14.x** (yangilari pullik),
-  FluentValidation, EF Core + Npgsql (PostgreSQL), Serilog, Asp.Versioning, Swashbuckle.
+- .NET 10 (LTS). Faqat bepul kutubxonalar: MediatR **12.5.0** (13+ pullik), FluentValidation, EF Core 10 + Npgsql,
+  Serilog, Asp.Versioning 10 (`.AddMvc()` shart), Swashbuckle 10 (Microsoft.OpenApi 2.x).
+- **AutoMapper ishlatilmaydi** (14.0.0 da 3 ta yuqori zaiflik, tuzatilgani pullik): Dto'da `ToCommand(...)` metodi, Vm qo'lda.
+- `Microsoft.*` paketlar faqat **10.0.x** (11.x net10.0 bilan ishlamaydi).
+- Backend porti **8001** (`launchSettings` http profili). Sozlamalar: `appsettings.json` git'da yo'q, namuna `appsettings.Example.json`.
 - ASP.NET Identity (`User : IdentityUser<Guid>`, `Role : IdentityRole<Guid>`) + JWT access token (15 daqiqa,
   javobda, front xotirada saqlaydi) + refresh token faqat httpOnly cookie'da (bazada hash, rotation, `X-App`: admin/site).
 - Rollar: SuperAdmin, Operator, Customer.
@@ -35,7 +38,7 @@ Ish rejasi va qayerda ekanimiz: [docs/ROADMAP.md](docs/ROADMAP.md).
 ## Kod uslubi (foydalanuvchi namunasi)
 - `DS.Domain/Models` — modellar `DefaultTable` / `EmptyTable` dan meros oladi.
 - `DS.Application/Operations/<Feature>/Commands|Queries/<Amal>/` papkasida 5 fayl:
-  `XCommand|XQuery`, `XDto` (`IMapWith<XCommand>`), `XHandler`, `XValidator`, `XVm`.
+  `XCommand|XQuery`, `XDto` (`ToCommand()` bilan), `XHandler`, `XValidator`, `XVm`.
 - Handler'lar `IDSDbContext` ni ishlatadi; xatolar `Common/Exceptions` (NotFound, Conflict, Credential, FileContent).
 - `DS.WebApi/Controllers` `BaseController` dan meros oladi (`Mediator`, `UserId`).
 - `Startup.cs` + `Program.cs` (`seed` argumenti), `CustomExceptionHandlerMiddleware`.

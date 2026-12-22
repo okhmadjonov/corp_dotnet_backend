@@ -1,7 +1,6 @@
 using Asp.Versioning;
 using Asp.Versioning.ApiExplorer;
 using DS.Application;
-using DS.Application.Common.Mappings;
 using DS.Application.Interfaces;
 using DS.Persistence;
 using DS.WebApi.Middleware;
@@ -9,7 +8,6 @@ using DS.WebApi.Services;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Options;
 using Swashbuckle.AspNetCore.SwaggerGen;
-using System.Reflection;
 
 namespace DS.WebApi
 {
@@ -21,19 +19,13 @@ namespace DS.WebApi
 
         public void ConfigureServices(IServiceCollection services)
         {
-            services.AddAutoMapper(config =>
-            {
-                config.AddProfile(new AssemblyMappingProfile(Assembly.GetExecutingAssembly()));
-                config.AddProfile(new AssemblyMappingProfile(typeof(IDSDbContext).Assembly));
-            });
+         
 
             services.AddApplication();
             services.AddPersistence(Configuration);
 
             services.AddControllers();
 
-            // Auth bosqichida: Identity + JWT (access token) + refresh token (httpOnly cookie).
-            // Cookie uchun AllowAnyOrigin ishlamaydi: aniq origin'lar + AllowCredentials kerak bo'ladi.
             services.AddCors(options =>
             {
                 options.AddPolicy("AllowAll", policy =>
@@ -50,7 +42,9 @@ namespace DS.WebApi
                 options.AssumeDefaultVersionWhenUnspecified = true;
                 options.ReportApiVersions = true;
                 options.ApiVersionReader = new UrlSegmentApiVersionReader();
-            }).AddApiExplorer(options =>
+            })
+             .AddMvc()
+            .AddApiExplorer(options =>
             {
                 options.GroupNameFormat = "'v'VVV";
                 options.SubstituteApiVersionInUrl = true;

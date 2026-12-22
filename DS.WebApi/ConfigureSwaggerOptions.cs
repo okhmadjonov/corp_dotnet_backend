@@ -1,6 +1,6 @@
 using Asp.Versioning.ApiExplorer;
 using Microsoft.Extensions.Options;
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Swashbuckle.AspNetCore.SwaggerGen;
 using System.Reflection;
 
@@ -8,6 +8,7 @@ namespace DS.WebApi
 {
     public class ConfigureSwaggerOptions : IConfigureOptions<SwaggerGenOptions>
     {
+        private const string SchemeName = "Bearer";
 
         private readonly IApiVersionDescriptionProvider _provider;
 
@@ -23,43 +24,29 @@ namespace DS.WebApi
                     new OpenApiInfo
                     {
                         Version = apiVersion,
-                        Title = $"Corp API {apiVersion}",
-                        Description = "Corp katalogi: kiyimlar va patternlar",
+                        Title = $"D&S API {apiVersion}",
+                        Description = "D&S: kiyim lekalolari do'koni",
                     });
+            }
 
-                options.AddSecurityDefinition($"AuthToken {apiVersion}",
-                    new OpenApiSecurityScheme
-                    {
-                        In = ParameterLocation.Header,
-                        Type = SecuritySchemeType.Http,
-                        BearerFormat = "JWT",
-                        Scheme = "bearer",
-                        Name = "Authorization",
-                        Description = "Authorization token"
-                    });
-
-                options.AddSecurityRequirement(new OpenApiSecurityRequirement
+            options.AddSecurityDefinition(SchemeName,
+                new OpenApiSecurityScheme
                 {
-                    {
-                        new OpenApiSecurityScheme
-                        {
-                            Reference = new OpenApiReference
-                            {
-                                Type = ReferenceType.SecurityScheme,
-                                Id = $"AuthToken {apiVersion}"
-                            }
-                        },
-                        new string[] { }
-                    }
+                    Type = SecuritySchemeType.Http,
+                    Scheme = "bearer",
+                    BearerFormat = "JWT",
+                    Description = "Access token (Bearer prefiksisiz kiriting)"
                 });
 
-                options.CustomOperationIds(apiDescription =>
-                    apiDescription.TryGetMethodInfo(out MethodInfo methodInfo)
-                        ? methodInfo.Name
-                        : null);
-            }
+            options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+            {
+                [new OpenApiSecuritySchemeReference(SchemeName, document)] = []
+            });
+
+            options.CustomOperationIds(apiDescription =>
+                apiDescription.TryGetMethodInfo(out MethodInfo methodInfo)
+                    ? methodInfo.Name
+                    : null);
         }
     }
-
-
 }
