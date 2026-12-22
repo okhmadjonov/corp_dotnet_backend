@@ -42,6 +42,12 @@ Ish rejasi va qayerda ekanimiz: [docs/ROADMAP.md](docs/ROADMAP.md).
 - Seed: `dotnet run --project DS.WebApi/DS.WebApi.csproj seed` (migratsiyani ham qo'llaydi, qayta ishga tushirish xavfsiz).
 - Migratsiya: `dotnet ef migrations add <Nom> --project DS.Persistence/DS.Persistence.csproj --startup-project DS.WebApi/DS.WebApi.csproj`
 - Lekalo fayllari `static` papkada turmaydi (private), faqat endpoint orqali, `Purchase` tekshiruvi bilan beriladi.
+  Fayllar: `IFileStorage` (`Storage:PublicPath` / `Storage:PrivatePath`), rasmlar `IImageProcessor` (SkiaSharp → WEBP 1600 + 400 px).
+  Fayl turi kengaytmadan emas, baytlardan (`FileSignature`).
+- Katalog kartochkalari bitta joyda: `Operations/Catalog/Common/ProductCards` (`Visible()` — faol lekalo + faol kategoriya/tur).
+- Tarjima: admin `{ "uz", "uz-Cyrl", "ru", "en" }` lug'ati (`LanguageMap.ToDictionary/Sync`, validatsiya `TranslatedName`),
+  sayt — `LanguageMap.Pick` (yo'q bo'lsa uz).
+- Testlar: `dotnet test DS.WebApi.Tests` (vaqtinchalik baza). Har bosqich testlar yashil bo'lgach commit + push.
 
 ## Kod uslubi (foydalanuvchi namunasi)
 - `DS.Domain/Models` — modellar `DefaultTable` / `EmptyTable` dan meros oladi.

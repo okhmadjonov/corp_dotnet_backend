@@ -117,9 +117,9 @@ Ishlash tartibi: Claude buyruq yoki kodni tushuntiradi, siz bajarasiz, Claude te
 
 | # | Qadam | Holat |
 |---|---|---|
-| 8.1 | Integration testlar (xUnit + WebApplicationFactory) | ⬜ |
-| 8.2 | Swagger to'liq, README | ⬜ |
-| 8.3 | Commit + push | ⬜ |
+| 8.1 | Integration testlar (xUnit + WebApplicationFactory) | ✅ |
+| 8.2 | Swagger to'liq, README | ✅ |
+| 8.3 | Commit + push | ✅ |
 
 ## Bosqich 9 — Sayt fronti (`corp_front`, mavjudini qayta ishlaymiz)
 

@@ -43,10 +43,19 @@ namespace DS.WebApi
                 [new OpenApiSecuritySchemeReference(SchemeName, document)] = []
             });
 
+            // takrorlanmas id: AdminProducts_List, Products_List ...
             options.CustomOperationIds(apiDescription =>
                 apiDescription.TryGetMethodInfo(out MethodInfo methodInfo)
-                    ? methodInfo.Name
+                    ? $"{methodInfo.DeclaringType?.Name.Replace("Controller", string.Empty)}_{methodInfo.Name}"
                     : null);
+
+            // /// izohlar (DS.WebApi va DS.Application XML fayllari)
+            foreach (var xml in new[] { "DS.WebApi.xml", "DS.Application.xml" })
+            {
+                var path = Path.Combine(AppContext.BaseDirectory, xml);
+                if (File.Exists(path))
+                    options.IncludeXmlComments(path, includeControllerXmlComments: true);
+            }
         }
     }
 }
