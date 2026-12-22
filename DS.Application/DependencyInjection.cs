@@ -21,6 +21,7 @@ namespace DS.Application
 
             services.AddSingleton<TokenManager>();
             services.AddScoped<AuthSessionService>();
+            services.AddScoped<Operations.Catalog.Common.ProductCards>();
 
             return services;
         }

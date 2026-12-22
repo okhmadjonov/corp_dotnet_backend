@@ -95,3 +95,25 @@ ProductFile  = { id, originalName, fileType: "Pdf"|"Image", contentType, sizeByt
 - Slug bo'sh bo'lsa `en` (yo'q bo'lsa `uz`) nomdan yasaladi, band bo'lsa `-2`, `-3` qo'shiladi; qo'lda berilgan slug band bo'lsa 409.
 - Rasmlar WEBP ga o'giriladi: katta (≤ 1600 px) va thumbnail (≤ 400 px). URL'lar backend manziliga nisbiy: `http://localhost:8001/static/...`.
 - Lekalo fayllari ochiq papkada emas (`Storage:PrivatePath`) — faqat API orqali beriladi.
+
+## Katalog (ochiq) — `/products`
+
+Token yuborilsa kartochkalarda `isFavorite`, `inCart`, `isPurchased` to'ldiriladi (aks holda `false`).
+Faqat faol lekalolar ko'rinadi (yosh kategoriyasi va kiyim turi ham faol bo'lishi kerak).
+
+| Metod | Yo'l | Tavsif |
+|---|---|---|
+| GET | `/products` | `?gender=female&ageCategoryId=&season=winter,autumn&type=dress,coat&price=free\|paid&minPrice=&maxPrice=&search=&sort=new\|popular\|cheap\|expensive&page=&size=` → `Paged<ProductCard>` |
+| GET | `/products/home?limit=8` | `{ newest: ProductCard[], popular: ProductCard[], free: ProductCard[] }` |
+| GET | `/products/{slug}` | `ProductDetail` (har ochilishda `viewsCount` +1); topilmasa 404 |
+| GET | `/products/{slug}/similar?limit=8` | `ProductCard[]` (shu yosh + shu tur birinchi) |
+
+```
+ProductCard = { id, slug, name, price, isFree, sizeRange, imageUrl, thumbnailUrl,
+                gender: { id, key, name }, ageCategory: { id, genderId, name, minAgeMonths, maxAgeMonths },
+                clothingType: { id, slug, name }, seasons: [{ id, key, name }],
+                viewsCount, isNew, isFavorite, inCart, isPurchased, createdAt }
+ProductDetail = ProductCard + { description, images: [{ url, thumbnailUrl, isMain }],
+                files: [{ id, originalName, fileType, sizeBytes }] }   // yuklab olish: GET /downloads/{id} (xarid kerak)
+```
+`home`, `new`, `popular`, `free`, `search` slug sifatida band.

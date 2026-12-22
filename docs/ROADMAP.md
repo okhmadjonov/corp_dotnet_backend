@@ -84,11 +84,11 @@ Ishlash tartibi: Claude buyruq yoki kodni tushuntiradi, siz bajarasiz, Claude te
 
 | # | Qadam | Holat |
 |---|---|---|
-| 5.1 | Ro'yxat: jins, yosh, fasl, tur, tekin/pullik, narx, qidiruv, saralash, sahifalash | ⬜ |
-| 5.2 | Detail (slug bo'yicha), ViewsCount atomik oshirish | ⬜ |
-| 5.3 | O'xshash mahsulotlar | ⬜ |
-| 5.4 | Bosh sahifa bloklari (yangi, mashhur, tekin) | ⬜ |
-| 5.5 | Commit + push | ⬜ |
+| 5.1 | Ro'yxat: jins, yosh, fasl, tur, tekin/pullik, narx, qidiruv, saralash, sahifalash | ✅ |
+| 5.2 | Detail (slug bo'yicha), ViewsCount atomik oshirish | ✅ |
+| 5.3 | O'xshash mahsulotlar | ✅ |
+| 5.4 | Bosh sahifa bloklari (yangi, mashhur, tekin) | ✅ |
+| 5.5 | Commit + push | ✅ |
 
 ## Bosqich 6 — Xaridor funksiyalari
 
