@@ -94,14 +94,14 @@ Ishlash tartibi: Claude buyruq yoki kodni tushuntiradi, siz bajarasiz, Claude te
 
 | # | Qadam | Holat |
 |---|---|---|
-| 6.1 | Sevimlilar | ⬜ |
-| 6.2 | Savatcha: qo'shish, o'chirish, ro'yxat, jami summa | ⬜ |
-| 6.3 | Tekin lekalo olish → `Purchase (Free)` | ⬜ |
-| 6.4 | Checkout → `Order (Pending)` | ⬜ |
-| 6.5 | Mening buyurtmalarim va xaridlarim | ⬜ |
-| 6.6 | Lekalo faylini yuklab olish (faqat `Purchase` bo'lsa) | ⬜ |
-| 6.7 | Profil: tahrirlash, parolni o'zgartirish | ⬜ |
-| 6.8 | Commit + push | ⬜ |
+| 6.1 | Sevimlilar | ✅ |
+| 6.2 | Savatcha: qo'shish, o'chirish, ro'yxat, jami summa | ✅ |
+| 6.3 | Tekin lekalo olish → `Purchase (Free)` | ✅ |
+| 6.4 | Checkout → `Order (Pending)` | ✅ |
+| 6.5 | Mening buyurtmalarim va xaridlarim | ✅ |
+| 6.6 | Lekalo faylini yuklab olish (faqat `Purchase` bo'lsa) | ✅ |
+| 6.7 | Profil: tahrirlash, parolni o'zgartirish | ✅ |
+| 6.8 | Commit + push | ✅ |
 
 ## Bosqich 7 — Admin: buyurtma va foydalanuvchilar
 

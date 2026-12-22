@@ -117,3 +117,32 @@ ProductDetail = ProductCard + { description, images: [{ url, thumbnailUrl, isMai
                 files: [{ id, originalName, fileType, sizeBytes }] }   // yuklab olish: GET /downloads/{id} (xarid kerak)
 ```
 `home`, `new`, `popular`, `free`, `search` slug sifatida band.
+
+## Xaridor (kirgan foydalanuvchi)
+
+| Metod | Yo'l | Tavsif |
+|---|---|---|
+| GET | `/favorites` | `ProductCard[]` |
+| POST | `/favorites/{productId}` | 204 (takroriy — xato emas) |
+| DELETE | `/favorites/{productId}` | 204 |
+| GET | `/cart` | `Cart = { items: ProductCard[], count, total }` |
+| POST | `/cart/{productId}` | `Cart`. Tekin lekalo → 400, allaqachon olingan → 409 |
+| DELETE | `/cart/{productId}` | `Cart` |
+| DELETE | `/cart` | `Cart` (bo'sh) |
+| POST | `/purchases/free/{productId}` | tekin lekaloni olish → `MyPurchase` (pullik → 400) |
+| GET | `/purchases` | `MyPurchase[]` — mening lekalolarim |
+| GET | `/downloads/{fileId}` | faylni yuklab olish; xarid qilinmagan → 403 (lekalo keyin o'chirilgan bo'lsa ham ishlaydi) |
+| POST | `/orders/checkout` | savatchadan buyurtma → 201 `Order` (`Pending`), savatcha tozalanadi; bo'sh savatcha → 400 |
+| GET | `/orders?page=&size=` | `Paged<Order>` |
+| GET | `/orders/{id}` | `Order` (boshqaniki → 404) |
+| POST | `/orders/{id}/cancel` | faqat `Pending` → `Order`; aks holda 409 |
+
+```
+MyPurchase = { productId, slug (saytda bo'lmasa null), name, thumbnailUrl, source: "Free"|"Order"|"AdminGrant",
+               orderId, purchasedAt, files: [{ id, originalName, fileType, sizeBytes, downloadUrl }] }
+Order = { id, number, status: "Pending"|"Paid"|"Cancelled"|"Failed", totalAmount, itemsCount,
+          items: [{ productId, slug, productName, price, thumbnailUrl }], createdAt, paidAt, cancelledAt }
+```
+Savatchada faqat hozir ham sotib olsa bo'ladiganlari ko'rinadi (faol, pullik, olinmagan).
+To'lov (Payme/Click) keyinroq; hozircha admin buyurtmani qo'lda "to'langan" qiladi.
+Profil: `GET/PUT /auth/me`, `POST /auth/change-password` (Auth bo'limida).
