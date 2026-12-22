@@ -58,13 +58,13 @@ Ishlash tartibi: Claude buyruq yoki kodni tushuntiradi, siz bajarasiz, Claude te
 
 | # | Qadam | Holat |
 |---|---|---|
-| 3.1 | Tilni aniqlash: `Accept-Language` → `ICurrentLanguage` (topilmasa `uz`) | ⬜ |
-| 3.2 | GET tillar | ⬜ |
-| 3.3 | GET jinslar, fasllar (faqat o'qish) | ⬜ |
-| 3.4 | Yosh kategoriyalari: CRUD (admin) + jins bo'yicha ro'yxat | ⬜ |
-| 3.5 | Kiyim turlari: CRUD (admin) | ⬜ |
-| 3.6 | Ishlatilayotgan kategoriyani o'chirishni taqiqlash (409) | ⬜ |
-| 3.7 | Commit + push | ⬜ |
+| 3.1 | Tilni aniqlash: `Accept-Language` → `ICurrentLanguage` (topilmasa `uz`) | ✅ |
+| 3.2 | GET tillar | ✅ |
+| 3.3 | GET jinslar, fasllar (faqat o'qish) | ✅ |
+| 3.4 | Yosh kategoriyalari: CRUD (admin) + jins bo'yicha ro'yxat | ✅ |
+| 3.5 | Kiyim turlari: CRUD (admin) | ✅ |
+| 3.6 | Ishlatilayotgan kategoriyani o'chirishni taqiqlash (409) | ✅ |
+| 3.7 | Commit + push | ✅ |
 
 ## Bosqich 4 — Admin: mahsulotlar
 

@@ -50,6 +50,20 @@ namespace DS.WebApi.Tests.Infrastructure
             return body;
         }
 
+        /// <summary>Seed qilingan super admin sifatida kirgan admin panel klienti</summary>
+        public static async Task<TestClient> AdminAsync(ApiFactory factory)
+        {
+            var client = new TestClient(factory, "admin");
+            await client.LoginAsync(ApiFactory.AdminPhone, ApiFactory.AdminPassword);
+            return client;
+        }
+
+        public void Language(string code)
+        {
+            Http.DefaultRequestHeaders.AcceptLanguage.Clear();
+            Http.DefaultRequestHeaders.AcceptLanguage.ParseAdd(code);
+        }
+
         public Task<HttpResponseMessage> GetAsync(string url) => Http.GetAsync(url);
         public Task<HttpResponseMessage> PostAsync(string url, object? body = null) => Http.PostAsJsonAsync(url, body ?? new { }, Json);
         public Task<HttpResponseMessage> PutAsync(string url, object body) => Http.PutAsJsonAsync(url, body, Json);

@@ -23,6 +23,8 @@ namespace DS.Persistence
             var languages = await SeedLanguages(context);
             await SeedGenders(context, languages);
             await SeedSeasons(context, languages);
+            await SeedAgeCategories(context, languages);
+            await SeedClothingTypes(context, languages);
             await SeedRoles(roleManager);
             await SeedSuperAdmin(configuration, userManager);
 
@@ -91,6 +93,72 @@ namespace DS.Persistence
                 AddTranslations(languages, names, (lang, name) =>
                     season.Translations.Add(new SeasonTranslate { Language = lang, Name = name }));
                 context.Seasons.Add(season);
+            }
+            await context.SaveChangesAsync();
+        }
+
+        // Faqat jadval butunlay bo'sh bo'lsa (o'chirilganlari ham hisobga olinadi) — admin keyin o'zi tahrirlaydi
+        private static async Task SeedAgeCategories(DSDbContext context, Dictionary<string, Language> languages)
+        {
+            if (await context.AgeCategories.IgnoreQueryFilters().AnyAsync())
+                return;
+
+            var genders = await context.Genders.ToDictionaryAsync(x => x.Key, x => x.Id);
+            var items = new (string Gender, int? Min, int? Max, string[] Names)[]
+            {
+                ("female", 144, 216, new[] { "Qizlar (12–17 yosh)", "Қизлар (12–17 ёш)", "Девочки-подростки (12–17 лет)", "Teen girls (12–17)" }),
+                ("female", 216, 360, new[] { "Yosh ayollar (18–30)", "Ёш аёллар (18–30)", "Молодые женщины (18–30)", "Young women (18–30)" }),
+                ("female", 360, 600, new[] { "Ayollar (30–50)", "Аёллар (30–50)", "Женщины (30–50)", "Women (30–50)" }),
+                ("female", 600, null, new[] { "50 yoshdan katta", "50 ёшдан катта", "Старше 50", "50+" }),
+                ("male", 144, 216, new[] { "O'smirlar (12–17 yosh)", "Ўсмирлар (12–17 ёш)", "Подростки (12–17 лет)", "Teen boys (12–17)" }),
+                ("male", 216, 360, new[] { "Yigitlar (18–30)", "Йигитлар (18–30)", "Молодые мужчины (18–30)", "Young men (18–30)" }),
+                ("male", 360, 600, new[] { "Erkaklar (30–50)", "Эркаклар (30–50)", "Мужчины (30–50)", "Men (30–50)" }),
+                ("male", 600, null, new[] { "50 yoshdan katta", "50 ёшдан катта", "Старше 50", "50+" }),
+                ("kids", 0, 12, new[] { "Chaqaloqlar (0–1 yosh)", "Чақалоқлар (0–1 ёш)", "Малыши (0–1 год)", "Babies (0–1)" }),
+                ("kids", 12, 36, new[] { "1–3 yosh", "1–3 ёш", "1–3 года", "1–3 years" }),
+                ("kids", 36, 84, new[] { "3–7 yosh", "3–7 ёш", "3–7 лет", "3–7 years" }),
+                ("kids", 84, 144, new[] { "7–12 yosh", "7–12 ёш", "7–12 лет", "7–12 years" }),
+            };
+
+            var sort = 0;
+            foreach (var (gender, min, max, names) in items)
+            {
+                var item = new AgeCategory { GenderId = genders[gender], MinAgeMonths = min, MaxAgeMonths = max, SortOrder = ++sort, IsActive = true };
+                AddTranslations(languages, names, (lang, name) =>
+                    item.Translations.Add(new AgeCategoryTranslate { Language = lang, Name = name }));
+                context.AgeCategories.Add(item);
+            }
+            await context.SaveChangesAsync();
+        }
+
+        private static async Task SeedClothingTypes(DSDbContext context, Dictionary<string, Language> languages)
+        {
+            if (await context.ClothingTypes.IgnoreQueryFilters().AnyAsync())
+                return;
+
+            var items = new (string Slug, string[] Names)[]
+            {
+                ("dress", new[] { "Ko'ylak", "Кўйлак", "Платье", "Dress" }),
+                ("shirt", new[] { "Erkaklar ko'ylagi", "Эркаклар кўйлаги", "Рубашка", "Shirt" }),
+                ("blouse", new[] { "Bluzka", "Блузка", "Блузка", "Blouse" }),
+                ("pants", new[] { "Shim", "Шим", "Брюки", "Pants" }),
+                ("skirt", new[] { "Yubka", "Юбка", "Юбка", "Skirt" }),
+                ("jacket", new[] { "Kurtka", "Куртка", "Куртка", "Jacket" }),
+                ("coat", new[] { "Palto", "Пальто", "Пальто", "Coat" }),
+                ("suit", new[] { "Kostyum", "Костюм", "Костюм", "Suit" }),
+                ("tshirt", new[] { "Futbolka", "Футболка", "Футболка", "T-shirt" }),
+                ("sweater", new[] { "Sviter", "Свитер", "Свитер", "Sweater" }),
+                ("hoodie", new[] { "Xudi", "Худи", "Худи", "Hoodie" }),
+                ("abaya", new[] { "Abaya", "Абая", "Абая", "Abaya" }),
+            };
+
+            var sort = 0;
+            foreach (var (slug, names) in items)
+            {
+                var item = new ClothingType { Slug = slug, SortOrder = ++sort, IsActive = true };
+                AddTranslations(languages, names, (lang, name) =>
+                    item.Translations.Add(new ClothingTypeTranslate { Language = lang, Name = name }));
+                context.ClothingTypes.Add(item);
             }
             await context.SaveChangesAsync();
         }

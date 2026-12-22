@@ -29,3 +29,36 @@ Bazaviy manzil: `http://localhost:8001/api/v1`. Swagger: `http://localhost:8001/
 `CurrentUser = { id, phoneNumber, fullName, role, roles[], isActive, preferredLanguage, createdAt }`.
 
 Front oqimi: sahifa ochilganda `POST /auth/refresh` → token xotirada; 401 kelsa bir marta refresh qilib so'rovni takrorlash.
+
+## Ma'lumotnomalar (ochiq)
+
+| Metod | Yo'l | Javob |
+|---|---|---|
+| GET | `/languages` | `[{ code, name, isDefault }]` |
+| GET | `/genders` | `[{ id, key, name, ageCategories: AgeCategory[] }]` — `key`: `male` / `female` / `kids` |
+| GET | `/seasons` | `[{ id, key, name }]` — `key`: `winter` / `spring` / `summer` / `autumn` |
+| GET | `/age-categories?genderId=` | `AgeCategory[]` (faqat faollari) |
+| GET | `/clothing-types` | `[{ id, slug, name }]` (faqat faollari) |
+
+`AgeCategory = { id, genderId, name, minAgeMonths, maxAgeMonths }` (yosh **oylarda**; `null` — chegara yo'q).
+
+## Admin: ma'lumotnomalar — `/admin/...` (SuperAdmin, Operator)
+
+| Metod | Yo'l | Tavsif |
+|---|---|---|
+| GET | `/admin/genders`, `/admin/seasons` | `[{ id, key, name: {4 til}, sortOrder }]` (o'zgarmas) |
+| GET | `/admin/age-categories?genderId=` | `AdminAgeCategory[]` (nofaollari ham) |
+| GET | `/admin/age-categories/{id}` | `AdminAgeCategory` |
+| POST | `/admin/age-categories` | `{ genderId, name: {4 til}, minAgeMonths?, maxAgeMonths?, sortOrder, isActive }` → 201 |
+| PUT | `/admin/age-categories/{id}` | xuddi shu; lekalolari bor bo'lsa jinsini o'zgartirish → 409 |
+| DELETE | `/admin/age-categories/{id}` | 204; lekalolar bog'langan bo'lsa 409 |
+| GET | `/admin/clothing-types` | `AdminClothingType[]` |
+| GET | `/admin/clothing-types/{id}` | `AdminClothingType` |
+| POST | `/admin/clothing-types` | `{ slug?, name: {4 til}, sortOrder, isActive }` → 201; slug bo'sh bo'lsa `en` (yo'q bo'lsa `uz`) nomdan yasaladi; band bo'lsa 409 |
+| PUT | `/admin/clothing-types/{id}` | xuddi shu |
+| DELETE | `/admin/clothing-types/{id}` | 204; lekalolar bog'langan bo'lsa 409 |
+
+`AdminAgeCategory = { id, genderId, name: {4 til}, minAgeMonths, maxAgeMonths, sortOrder, isActive, productsCount, createdAt }`,
+`AdminClothingType = { id, slug, name: {4 til}, sortOrder, isActive, productsCount, createdAt }`.
+`name` da `uz` majburiy; bo'sh yuborilgan til tarjimasi o'chiriladi (javobda `""`, saytda o'zbekchasi ko'rinadi).
+Bo'sh bazada seed standart yosh kategoriyalari (12 ta) va kiyim turlarini (12 ta) qo'shadi.
