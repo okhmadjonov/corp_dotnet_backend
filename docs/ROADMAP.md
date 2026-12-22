@@ -107,11 +107,11 @@ Ishlash tartibi: Claude buyruq yoki kodni tushuntiradi, siz bajarasiz, Claude te
 
 | # | Qadam | Holat |
 |---|---|---|
-| 7.1 | Buyurtmalar ro'yxati, detail, status (`Paid` → `Purchase` yaratiladi) | ⬜ |
-| 7.2 | Qo'lda ruxsat berish (`Purchase (AdminGrant)`) | ⬜ |
-| 7.3 | Foydalanuvchilar (SuperAdmin): ro'yxat, rol, bloklash | ⬜ |
-| 7.4 | Dashboard statistikasi | ⬜ |
-| 7.5 | Commit + push | ⬜ |
+| 7.1 | Buyurtmalar ro'yxati, detail, status (`Paid` → `Purchase` yaratiladi) | ✅ |
+| 7.2 | Qo'lda ruxsat berish (`Purchase (AdminGrant)`) | ✅ |
+| 7.3 | Foydalanuvchilar (SuperAdmin): ro'yxat, rol, bloklash | ✅ |
+| 7.4 | Dashboard statistikasi | ✅ |
+| 7.5 | Commit + push | ✅ |
 
 ## Bosqich 8 — Backendni yakunlash
 

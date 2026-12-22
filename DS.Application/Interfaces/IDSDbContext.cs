@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Identity;
 using DS.Domain.Models;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
@@ -8,6 +9,7 @@ namespace DS.Application.Interfaces
     {
         DbSet<User> Users { get; set; }
         DbSet<Role> Roles { get; set; }
+        DbSet<IdentityUserRole<Guid>> UserRoles { get; set; }
         DbSet<RefreshToken> RefreshTokens { get; set; }
 
         DbSet<Language> Languages { get; set; }

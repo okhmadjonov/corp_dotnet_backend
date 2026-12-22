@@ -146,3 +146,32 @@ Order = { id, number, status: "Pending"|"Paid"|"Cancelled"|"Failed", totalAmount
 Savatchada faqat hozir ham sotib olsa bo'ladiganlari ko'rinadi (faol, pullik, olinmagan).
 To'lov (Payme/Click) keyinroq; hozircha admin buyurtmani qo'lda "to'langan" qiladi.
 Profil: `GET/PUT /auth/me`, `POST /auth/change-password` (Auth bo'limida).
+
+## Admin: buyurtmalar, xaridlar, foydalanuvchilar, dashboard
+
+| Metod | Yo'l | Kim | Tavsif |
+|---|---|---|---|
+| GET | `/admin/orders` | Admin | `?status=Pending&search=(raqam\|telefon\|ism)&userId=&from=&to=&page=&size=` → `Paged<AdminOrder>` |
+| GET | `/admin/orders/counts` | Admin | `{ all, pending, paid, cancelled, failed }` |
+| GET | `/admin/orders/{id}` | Admin | `AdminOrder` |
+| POST | `/admin/orders/{id}/mark-paid` | Admin | faqat `Pending` → `Paid`; har qator uchun `Purchase (Order)`; aks holda 409 |
+| POST | `/admin/orders/{id}/cancel` | Admin | faqat `Pending` → `Cancelled` |
+| GET | `/admin/purchases` | Admin | `?userId=&productId=&source=Free\|Order\|AdminGrant&page=&size=` → `Paged<AdminPurchase>` |
+| POST | `/admin/purchases` | Admin | `{ userId, productId }` → 201 `AdminPurchase` (`AdminGrant`); bor bo'lsa 409 |
+| DELETE | `/admin/purchases/{id}` | Admin | 204; faqat `AdminGrant` (boshqasi 409) |
+| GET | `/admin/users` | Admin | `?search=&role=SuperAdmin\|Operator\|Customer&isActive=&page=&size=` → `Paged<AdminUser>` |
+| GET | `/admin/users/{id}` | Admin | `AdminUser` |
+| POST | `/admin/users` | SuperAdmin | `{ phoneNumber, fullName, password, role }` → 201 |
+| PUT | `/admin/users/{id}` | SuperAdmin | `{ fullName, role, isActive }`; o'zini bloklash / rolini o'zgartirish → 403; bloklansa sessiyalari yopiladi |
+| POST | `/admin/users/{id}/reset-password` | SuperAdmin | `{ newPassword }` → 204 (sessiyalar yopiladi) |
+| GET | `/admin/dashboard` | Admin | `Dashboard` |
+
+```
+AdminOrder = Order + { user: { id, phoneNumber, fullName }, confirmedBy: { id, phoneNumber, fullName } | null }
+AdminPurchase = { id, user, productId, productName, slug, productDeleted, source, orderId, orderNumber, grantedBy, createdAt }
+AdminUser = { id, phoneNumber, fullName, role, isActive, preferredLanguage, ordersCount, purchasesCount, lastLoginAt, createdAt }
+Dashboard = { products: { total, active, free, withoutFiles }, users: { customers, newLast30Days, blocked },
+              orders: { pending, paidLast30Days, revenueLast30Days, revenueTotal },
+              purchases: { total, free, last30Days }, salesByDay: [{ date, orders, revenue }] (30 kun),
+              topProducts: [{ id, slug, name, purchasesCount, viewsCount }], recentOrders: AdminOrder[] }
+```
