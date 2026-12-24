@@ -10,6 +10,7 @@ using DS.Persistence;
 using DS.WebApi.Middleware;
 using DS.WebApi.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Options;
@@ -151,6 +152,13 @@ namespace DS.WebApi
 
         public void Configure(IApplicationBuilder app, IWebHostEnvironment env, IApiVersionDescriptionProvider provider)
         {
+            // nginx orqasida: X-Forwarded-Proto/For dan haqiqiy sxema (https) va IP.
+            // Faqat lokal proksidan (127.0.0.1, ::1 — standart KnownProxies) ishoniladi.
+            // Shunda refresh cookie serverda Secure bo'ladi (request.IsHttps = true).
+            app.UseForwardedHeaders(new ForwardedHeadersOptions
+            {
+                ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto,
+            });
             app.UseCustomExceptionHandler();
 
             if (bool.TryParse(Configuration["UseSwagger"], out var useSwagger) && useSwagger)

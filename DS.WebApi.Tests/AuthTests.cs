@@ -27,6 +27,25 @@ namespace DS.WebApi.Tests
         }
 
         [Fact]
+        public async Task Refresh_cookie_is_secure_behind_https_proxy()
+        {
+            // nginx X-Forwarded-Proto: https yuboradi -> cookie Secure bo'lishi kerak
+            var phone = NewPhone();
+            var behindProxy = new TestClient(_factory);
+            behindProxy.Http.DefaultRequestHeaders.Add("X-Forwarded-Proto", "https");
+            var res = await behindProxy.Http.PostAsJsonAsync("/api/v1/auth/register", new { phoneNumber = phone, password = "Parol12345", fullName = "Proksi" });
+            await Ok(res);
+            var cookie = Assert.Single(res.Headers.GetValues("Set-Cookie"));
+            Assert.Contains("secure", cookie, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("httponly", cookie, StringComparison.OrdinalIgnoreCase);
+
+            // oddiy http (lokal ishlab chiqish) -> Secure emas, aks holda localhost'da cookie ishlamaydi
+            var plain = await new TestClient(_factory).Http.PostAsJsonAsync("/api/v1/auth/login", new { phoneNumber = phone, password = "Parol12345" });
+            await Ok(plain);
+            Assert.DoesNotContain("secure", Assert.Single(plain.Headers.GetValues("Set-Cookie")), StringComparison.OrdinalIgnoreCase);
+        }
+
+        [Fact]
         public async Task Register_duplicate_phone_is_409()
         {
             var phone = NewPhone();
