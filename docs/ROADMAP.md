@@ -125,29 +125,29 @@ Ishlash tartibi: Claude buyruq yoki kodni tushuntiradi, siz bajarasiz, Claude te
 
 | # | Qadam | Holat |
 |---|---|---|
-| 9.1 | Brend: D&S logo, burgundy palitra | ⬜ |
-| 9.2 | i18n: uz, uz-Cyrl, ru, en (interfeys matnlari + `Accept-Language`) | ⬜ |
-| 9.3 | API client yangi backendga (yo'llar, Guid, xato formati, refresh cookie) | ⬜ |
-| 9.4 | Login va ro'yxatdan o'tish (telefon) | ⬜ |
-| 9.5 | Layout alifshop uslubida: header, qidiruv, katalog menyusi (jins → yosh) | ⬜ |
-| 9.6 | Bosh sahifa: banner, bloklar | ⬜ |
-| 9.7 | Katalog + filtrlar | ⬜ |
-| 9.8 | Mahsulot sahifasi | ⬜ |
-| 9.9 | Savatcha va checkout | ⬜ |
-| 9.10 | Profil: xaridlar, yuklab olish, sevimlilar | ⬜ |
-| 9.11 | Commit + push | ⬜ |
+| 9.1 | Brend: D&S logo, burgundy palitra | ✅ |
+| 9.2 | i18n: uz, uz-Cyrl, ru, en (interfeys matnlari + `Accept-Language`) | ✅ |
+| 9.3 | API client yangi backendga (yo'llar, Guid, xato formati, refresh cookie) | ✅ |
+| 9.4 | Login va ro'yxatdan o'tish (telefon) | ✅ |
+| 9.5 | Layout alifshop uslubida: header, qidiruv, katalog menyusi (jins → yosh) | ✅ |
+| 9.6 | Bosh sahifa: banner, bloklar | ✅ |
+| 9.7 | Katalog + filtrlar | ✅ |
+| 9.8 | Mahsulot sahifasi | ✅ |
+| 9.9 | Savatcha va checkout | ✅ |
+| 9.10 | Profil: xaridlar, yuklab olish, sevimlilar | ✅ |
+| 9.11 | Commit + push | ✅ |
 
 ## Bosqich 10 — Admin fronti (`corp_admin`, mavjudini qayta ishlaymiz)
 
 | # | Qadam | Holat |
 |---|---|---|
-| 10.1 | Brend (D&S, burgundy) | ⬜ |
-| 10.2 | API client yangi backendga | ⬜ |
-| 10.3 | Yosh kategoriyalari va kiyim turlari sahifalari | ⬜ |
-| 10.4 | Mahsulot formasi (4 til, rasmlar, lekalo fayllari) | ⬜ |
-| 10.5 | Buyurtmalar sahifasi | ⬜ |
-| 10.6 | Foydalanuvchilar, dashboard | ⬜ |
-| 10.7 | Commit + push | ⬜ |
+| 10.1 | Brend (D&S, burgundy) | ✅ |
+| 10.2 | API client yangi backendga | ✅ |
+| 10.3 | Yosh kategoriyalari va kiyim turlari sahifalari | ✅ |
+| 10.4 | Mahsulot formasi (4 til, rasmlar, lekalo fayllari) | ✅ |
+| 10.5 | Buyurtmalar sahifasi | ✅ |
+| 10.6 | Foydalanuvchilar, dashboard | ✅ |
+| 10.7 | Commit + push | ✅ |
 
 ## Bosqich 11 — To'lov (keyinroq)
 
